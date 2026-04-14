@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Are You Feeling?</title>
+    <link rel="icon" type="image/png" href="phaser-planet-web.png">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #111;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #game-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .mood-input {
+            margin-top: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .mood-input input {
+            padding: 12px 18px;
+            font-size: 18px;
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #222;
+            color: #fff;
+            width: 260px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .mood-input input:focus {
+            border-color: #888;
+        }
+
+        .mood-input button {
+            padding: 12px 24px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: #444;
+            color: #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .mood-input button:hover {
+            background: #666;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <div class="mood-input">
+        <input type="text" id="mood-input" placeholder="e.g. happy, anxious, tired..." autocomplete="off" />
+        <button id="submit-mood">Go</button>
+    </div>
+
+    <script src="node_modules/phaser/dist/phaser.min.js"></script>
+    <script src="game.js"></script>
+    <script>
+        function submitMood() {
+            const val = document.getElementById('mood-input').value.trim();
+            if (val && window.applyMood) window.applyMood(val);
+        }
+
+        document.getElementById('submit-mood').addEventListener('click', submitMood);
+        document.getElementById('mood-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') submitMood();
+        });
+    </script>
+</body>
+</html>
